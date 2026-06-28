@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>영어 관용표현 변형문제 · 풍암중 3학년 김대윤</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --soft:#334155; --line:#475569;
+    --txt:#f1f5f9; --sub:#94a3b8; --pri:#6366f1; --pri2:#818cf8;
+    --ok:#22c55e; --no:#ef4444; --warn:#f59e0b;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  body{margin:0; font-family:'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#1e1b4b); color:var(--txt);
+    min-height:100vh; display:flex; justify-content:center; padding:14px;}
+  .wrap{width:100%; max-width:460px;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:22px 18px; box-shadow:0 12px 40px rgba(0,0,0,.35);}
+  h1{font-size:21px; margin:0 0 6px; line-height:1.35;}
+  .muted{color:var(--sub); font-size:14px; line-height:1.6;}
+  .pill{display:inline-block; background:var(--soft); color:var(--pri2);
+    padding:5px 12px; border-radius:999px; font-size:12.5px; font-weight:700; margin-bottom:12px;}
+  input[type=text]{width:100%; padding:13px 14px; border-radius:12px; border:1px solid var(--line);
+    background:#0b1222; color:var(--txt); font-size:16px; margin-top:8px;}
+  input[type=text]:focus{outline:none; border-color:var(--pri2);}
+  .btn{display:block; width:100%; border:none; cursor:pointer; font-weight:800;
+    padding:15px; border-radius:12px; font-size:16px; margin-top:14px;
+    background:linear-gradient(135deg,var(--pri),var(--pri2)); color:#fff;
+    transition:transform .06s ease, filter .15s;}
+  .btn:active{transform:scale(.98);}
+  .btn.ghost{background:var(--soft); color:var(--txt);}
+  .btn.ok{background:linear-gradient(135deg,#16a34a,#22c55e);}
+  .topbar{display:flex; align-items:center; gap:10px; margin-bottom:14px;}
+  .bar{flex:1; height:9px; background:var(--soft); border-radius:999px; overflow:hidden;}
+  .bar > i{display:block; height:100%; width:0; border-radius:999px;
+    background:linear-gradient(90deg,var(--pri),var(--pri2)); transition:width .3s;}
+  .cnt{font-size:13px; color:var(--sub); font-weight:700; white-space:nowrap;}
+  .qtype{font-size:12px; font-weight:800; color:var(--pri2); letter-spacing:.4px; margin-bottom:8px;}
+  .q{font-size:18px; line-height:1.55; font-weight:700; margin-bottom:16px; word-break:keep-all;}
+  .q b{color:var(--pri2);}
+  .opts{display:flex; flex-direction:column; gap:10px;}
+  .opt{display:flex; align-items:center; gap:11px; padding:13px 14px; border-radius:12px;
+    border:1.5px solid var(--line); background:#0b1222; cursor:pointer; font-size:15.5px;
+    line-height:1.45; transition:.12s; word-break:keep-all;}
+  .opt:active{transform:scale(.99);}
+  .opt .num{width:26px; height:26px; flex:none; border-radius:8px; background:var(--soft);
+    color:var(--pri2); font-weight:800; display:flex; align-items:center; justify-content:center; font-size:14px;}
+  .opt.sel{border-color:var(--pri2); background:#272a52;}
+  .opt.sel .num{background:var(--pri); color:#fff;}
+  .hint{font-size:12.5px; color:var(--sub); margin-top:14px; text-align:center;}
+  .row{display:flex; gap:10px;}
+  .row .btn{margin-top:14px;}
+
+  /* result */
+  .ring{width:150px; height:150px; margin:6px auto 10px; position:relative;}
+  .ring svg{transform:rotate(-90deg);}
+  .ring .lbl{position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center;}
+  .ring .lbl b{font-size:34px;}
+  .ring .lbl span{font-size:13px; color:var(--sub);}
+  .scoreline{text-align:center; font-size:16px; font-weight:700; margin:4px 0 2px;}
+  .filterbar{display:flex; gap:8px; margin:16px 0 10px;}
+  .chip{flex:1; text-align:center; padding:9px; border-radius:10px; background:var(--soft);
+    color:var(--sub); font-weight:700; font-size:13.5px; cursor:pointer; border:1.5px solid transparent;}
+  .chip.on{background:#272a52; color:var(--pri2); border-color:var(--pri2);}
+  .rev{border:1px solid var(--line); border-radius:13px; padding:14px; margin-bottom:11px; background:#0b1222;}
+  .rev.correct{border-left:4px solid var(--ok);}
+  .rev.wrong{border-left:4px solid var(--no);}
+  .rev .rq{font-size:14.5px; font-weight:700; line-height:1.5; margin-bottom:9px; word-break:keep-all;}
+  .rev .line{font-size:13.5px; line-height:1.55; margin:3px 0; display:flex; gap:7px;}
+  .rev .tag{flex:none; font-weight:800; width:48px;}
+  .rev .your{color:var(--no);}
+  .rev .ans{color:var(--ok);}
+  .rev .exp{color:var(--sub);}
+  .closer{text-align:center; font-size:18px; font-weight:800; color:var(--warn);
+    margin:18px 0 4px; line-height:1.5;}
+  .toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px);
+    background:var(--ok); color:#04210f; font-weight:800; padding:12px 20px; border-radius:999px;
+    opacity:0; transition:.25s; pointer-events:none; font-size:14px; z-index:50;}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+  .hide{display:none !important;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- START -->
+  <div id="start" class="card">
+    <span class="pill">풍암중 3학년 · 김대윤</span>
+    <h1>영어 관용표현 변형문제 🎯</h1>
+    <p class="muted">학교 프린트에 나온 영어 관용표현(idiom) 10개를 다양한 문제로 풀어보며 자연스럽게 외워봐요.<br>
+    총 <b id="qtotal">26</b>문항 · 뜻 고르기 + 상황 고르기 + 빈칸 채우기</p>
+    <input id="name" type="text" placeholder="이름을 입력하세요" value="김대윤" autocomplete="off">
+    <button class="btn" id="startBtn">시작하기 ▶</button>
+    <p class="hint">💡 PC: 객관식은 숫자키(1~4), 주관식·시작은 Enter</p>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="card hide">
+    <div class="topbar">
+      <div class="bar"><i id="prog"></i></div>
+      <div class="cnt"><span id="cur">1</span>/<span id="tot">26</span></div>
+    </div>
+    <div class="qtype" id="qtype">객관식</div>
+    <div class="q" id="qtext"></div>
+    <div id="qbody"></div>
+    <p class="hint" id="qhint"></p>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result" class="card hide">
+    <div class="ring">
+      <svg width="150" height="150">
+        <circle cx="75" cy="75" r="64" stroke="#334155" stroke-width="13" fill="none"/>
+        <circle id="ringfg" cx="75" cy="75" r="64" stroke="#818cf8" stroke-width="13" fill="none"
+          stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402"/>
+      </svg>
+      <div class="lbl"><b id="scorePct">0</b><span>점</span></div>
+    </div>
+    <div class="scoreline"><span id="who">김대윤</span> · <span id="scoreRaw">0 / 26</span></div>
+
+    <div class="row">
+      <button class="btn ok" id="copyBtn" style="margin-top:6px;">📋 지나티처에게 결과 보내기 (복사)</button>
+    </div>
+
+    <div class="filterbar">
+      <div class="chip on" id="fAll">전체 보기</div>
+      <div class="chip" id="fWrong">틀린 것만</div>
+    </div>
+
+    <div id="review"></div>
+
+    <div class="closer">수고했습니당 ~~~ ㅎㅎㅎ</div>
+    <button class="btn ghost" id="retryBtn">다시 풀기 🔄</button>
+  </div>
+
+</div>
+<div class="toast" id="toast">복사 완료! 카톡에 붙여넣기 하세요 📨</div>
+
+<script>
+/* ================= 데이터 (원본 불변) ================= */
+const QUESTIONS = [
+  /* ----- 1. 관용구 → 뜻 고르기 (객관식) ----- */
+  {type:'mc', q:'<b>Hit the books</b> 의 뜻으로 알맞은 것은?',
+    options:['열심히 공부하다','책을 집어 던지다','책을 사러 가다','책 읽기를 싫어하다'], answer:0,
+    explain:'Hit the books = to study hard (열심히 공부하다). "책을 치다"가 아니라 공부에 몰두한다는 뜻이에요.'},
+  {type:'mc', q:'<b>a piece of cake</b> 의 뜻으로 알맞은 것은?',
+    options:['아주 쉬운 일','맛있는 케이크','값비싼 음식','아주 어려운 시험'], answer:0,
+    explain:'a piece of cake = very easy (식은 죽 먹기). 케이크 한 조각 먹듯 쉽다는 표현이에요.'},
+  {type:'mc', q:'<b>rain cats and dogs</b> 의 뜻으로 알맞은 것은?',
+    options:['비가 억수같이 쏟아지다','고양이와 개가 떨어지다','비가 곧 그치다','날씨가 화창하다'], answer:0,
+    explain:'rain cats and dogs = rain heavily/hard (비가 매우 세차게 내리다).'},
+  {type:'mc', q:'<b>go bananas</b> 의 뜻으로 알맞은 것은?',
+    options:['몹시 흥분하다 / 미치다','바나나를 먹다','얼굴이 노래지다','조용해지다'], answer:0,
+    explain:'go bananas = going crazy (몹시 흥분하다, 미치다).'},
+  {type:'mc', q:'<b>cost an arm and a leg</b> 의 뜻으로 알맞은 것은?',
+    options:['값이 매우 비싸다','팔다리가 아프다','거의 공짜이다','싸게 팔다'], answer:0,
+    explain:'cost an arm and a leg = very expensive (값이 엄청 비싸다). 팔 하나, 다리 하나 값이 들 만큼 비싸다는 뜻!'},
+  {type:'mc', q:'<b>hang out</b> 의 뜻으로 알맞은 것은?',
+    options:['친구들과 어울려 놀다','빨래를 널다','전화를 끊다','창밖에 매달리다'], answer:0,
+    explain:'hang out = meet with friends (친구들과 만나 시간을 보내다).'},
+  {type:'mc', q:'<b>break a leg</b> 의 뜻으로 알맞은 것은?',
+    options:['행운을 빈다 / 잘해','다리가 부러지다','넘어지다','조심해라'], answer:0,
+    explain:'break a leg = good luck (행운을 빌어). 공연·시험 전에 잘하라고 응원하는 표현이에요.'},
+  {type:'mc', q:'<b>It’s on me</b> 의 뜻으로 알맞은 것은?',
+    options:['내가 (돈) 낼게','내 위에 있어','내 책임이야','나한테 맡겨'], answer:0,
+    explain:'It’s on me = I will pay (내가 낼게).'},
+  {type:'mc', q:'<b>a doggie bag</b> 의 뜻으로 알맞은 것은?',
+    options:['남은 음식을 싸 가는 봉지','강아지 가방','쓰레기 봉투','시장바구니'], answer:0,
+    explain:'a doggie bag = 식당에서 남은 음식을 집에 싸 가는 봉지.'},
+  {type:'mc', q:'<b>Why the long face?</b> 의 뜻으로 알맞은 것은?',
+    options:['왜 그렇게 시무룩해?','왜 얼굴이 길어?','왜 그렇게 웃어?','얼굴 좀 보여줘'], answer:0,
+    explain:'Why the long face? = Why are you so unhappy? (왜 그렇게 시무룩(우울)해 보여?)'},
+
+  /* ----- 2. 상황 → 알맞은 표현 고르기 (객관식) ----- */
+  {type:'mc', q:'내일이 시험인데 아직 공부를 못 했다. "오늘 밤은 ___ 해야 해!"에 알맞은 표현은?',
+    options:['hit the books','a piece of cake','break a leg','a doggie bag'], answer:0,
+    explain:'열심히 공부해야 하는 상황이므로 hit the books (열심히 공부하다).'},
+  {type:'mc', q:'시험이 너무 쉬웠다. "그 시험 완전 ___ 였어!"에 알맞은 표현은?',
+    options:['a piece of cake','rain cats and dogs','cost an arm and a leg','go bananas'], answer:0,
+    explain:'아주 쉬웠다는 뜻이므로 a piece of cake (식은 죽 먹기).'},
+  {type:'mc', q:'창밖에 비가 엄청나게 퍼붓는다. 알맞은 문장은?',
+    options:['It’s raining cats and dogs.','It’s a piece of cake.','It costs an arm and a leg.','Break a leg.'], answer:0,
+    explain:'비가 억수같이 내릴 때는 rain cats and dogs.'},
+  {type:'mc', q:'좋아하는 가수가 우리 학교에 온다는 소식에 친구들이 모두 난리가 났다. 알맞은 표현은?',
+    options:['go bananas','hit the books','a doggie bag','It’s on me'], answer:0,
+    explain:'몹시 흥분·열광하는 상황이므로 go bananas.'},
+  {type:'mc', q:'그 명품 가방은 가격이 어마어마하게 비싸다. 알맞은 표현은?',
+    options:['cost an arm and a leg','a piece of cake','hang out','break a leg'], answer:0,
+    explain:'매우 비싸다는 뜻의 cost an arm and a leg.'},
+  {type:'mc', q:'무대에 오르는 친구에게 응원의 말을 건넬 때 알맞은 표현은?',
+    options:['Break a leg!','Why the long face?','Go bananas!','Hit the books!'], answer:0,
+    explain:'공연·발표 전 "잘해, 행운을 빌어"는 Break a leg!'},
+  {type:'mc', q:'식당에서 친구에게 "오늘은 ___, 내가 살게"라고 말할 때 알맞은 표현은?',
+    options:['It’s on me','a doggie bag','a piece of cake','go bananas'], answer:0,
+    explain:'내가 계산하겠다는 It’s on me.'},
+  {type:'mc', q:'음식을 다 못 먹어서 집에 싸 가고 싶다. 종업원에게 무엇을 요청할까?',
+    options:['a doggie bag','a piece of cake','break a leg','the long face'], answer:0,
+    explain:'남은 음식을 싸 가는 봉지는 a doggie bag.'},
+  {type:'mc', q:'친구가 시무룩한 표정으로 앉아 있다. 뭐라고 물어볼까?',
+    options:['Why the long face?','Break a leg!','Hit the books!','Go bananas!'], answer:0,
+    explain:'우울해 보이는 사람에게 "왜 그렇게 시무룩해?"는 Why the long face?'},
+  {type:'mc', q:'주말에 친구들과 만나서 놀기로 했다. 알맞은 표현은?',
+    options:['hang out','hit the books','rain cats and dogs','cost an arm and a leg'], answer:0,
+    explain:'친구들과 어울려 노는 것은 hang out.'},
+
+  /* ----- 3. 빈칸 채우기 (영어로 입력 · 주관식) ----- */
+  {type:'sa', q:'열심히 공부하다 = h___ the books  (빈칸에 들어갈 한 단어를 영어로)',
+    answers:['hit'], explain:'hit the books = 열심히 공부하다.'},
+  {type:'sa', q:'값이 매우 비싸다 = cost an arm and a ___  (한 단어)',
+    answers:['leg'], explain:'cost an arm and a leg = 매우 비싸다.'},
+  {type:'sa', q:'행운을 빈다(잘해) = break a ___  (한 단어)',
+    answers:['leg'], explain:'break a leg = 행운을 빌어.'},
+  {type:'sa', q:'내가 낼게 = It’s ___ me  (한 단어)',
+    answers:['on'], explain:'It’s on me = 내가 낼게.'},
+  {type:'sa', q:'친구들과 어울려 놀다 = hang ___  (한 단어)',
+    answers:['out'], explain:'hang out = 친구들과 놀다.'},
+  {type:'sa', q:'몹시 흥분하다/미치다 = go ___  (한 단어 · 과일 이름, 복수형)',
+    answers:['bananas','banana'], explain:'go bananas = 열광하다/미치다.'}
+];
+
+/* ================= 상태 ================= */
+let RUNTIME=[];        // 셔플 적용된 실행용 배열
+let idx=0;             // 현재 문제 인덱스
+let answers=[];        // 학생 응답 저장
+let userName='김대윤';
+let advanceTimer=null; // 자동 넘김 타이머
+let curFilter='all';
+
+const $=s=>document.querySelector(s);
+const startEl=$('#start'), quizEl=$('#quiz'), resEl=$('#result');
+
+document.getElementById('qtotal').textContent=QUESTIONS.length;
+document.getElementById('tot').textContent=QUESTIONS.length;
+
+/* ---- 보기 셔플(Fisher-Yates) + 정답 인덱스 remap ---- */
+function buildRuntime(){
+  RUNTIME = QUESTIONS.map(q=>{
+    if(q.type!=='mc' || !Array.isArray(q.options)) return Object.assign({},q);
+    const order = q.options.map((_,i)=>i);
+    for(let i=order.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [order[i],order[j]]=[order[j],order[i]];
+    }
+    const newOpts = order.map(i=>q.options[i]);
+    const newAns = order.indexOf(q.answer);
+    return Object.assign({},q,{options:newOpts, answer:newAns});
+  });
+}
+
+/* ================= 시작 ================= */
+function startQuiz(){
+  const n=$('#name').value.trim();
+  userName = n || '학생';
+  buildRuntime();
+  idx=0; answers=new Array(RUNTIME.length).fill(null);
+  startEl.classList.add('hide'); resEl.classList.add('hide');
+  quizEl.classList.remove('hide');
+  renderQuestion();
+}
+
+/* ================= 문제 렌더 ================= */
+function renderQuestion(){
+  clearTimeout(advanceTimer);
+  const q=RUNTIME[idx];
+  $('#cur').textContent=idx+1;
+  $('#prog').style.width=((idx)/RUNTIME.length*100)+'%';
+  $('#qtype').textContent = q.type==='mc' ? '객관식 (번호키로 선택)' : '주관식 (영어로 입력 후 Enter)';
+  $('#qtext').innerHTML=q.q;
+  const body=$('#qbody');
+  body.innerHTML='';
+
+  if(q.type==='mc'){
+    const wrap=document.createElement('div');
+    wrap.className='opts';
+    q.options.forEach((opt,i)=>{
+      const d=document.createElement('div');
+      d.className='opt'; d.dataset.o=i;
+      d.innerHTML='<span class="num">'+(i+1)+'</span><span>'+opt+'</span>';
+      d.addEventListener('click',()=>selectMc(i));
+      wrap.appendChild(d);
+    });
+    body.appendChild(wrap);
+    $('#qhint').textContent='💡 숫자키 '+'1~'+q.options.length+' 또는 클릭으로 선택';
+  } else {
+    const inp=document.createElement('input');
+    inp.type='text'; inp.id='saInput'; inp.placeholder='여기에 영어로 입력...';
+    inp.autocomplete='off'; inp.autocapitalize='off'; inp.spellcheck=false;
+    body.appendChild(inp);
+    const b=document.createElement('button');
+    b.className='btn'; b.textContent = (idx===RUNTIME.length-1)?'제출하고 결과 보기 ✅':'다음 ▶';
+    b.addEventListener('click',submitSa);
+    body.appendChild(b);
+    $('#qhint').textContent='💡 답을 쓰고 Enter를 누르세요';
+    setTimeout(()=>inp.focus(),50);
+  }
+}
+
+/* ---- 객관식 선택 → 0.2초 후 자동 다음 ---- */
+function selectMc(i){
+  const q=RUNTIME[idx];
+  answers[idx]={type:'mc', pick:i, correct:(i===q.answer)};
+  document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+  const node=document.querySelector('.opt[data-o="'+i+'"]');
+  if(node) node.classList.add('sel');
+  clearTimeout(advanceTimer);
+  advanceTimer=setTimeout(goNext,200);
+}
+
+/* ---- 주관식 제출 ---- */
+function submitSa(){
+  const inp=$('#saInput'); if(!inp) return;
+  const raw=inp.value;
+  const norm=s=>s.toLowerCase().trim().replace(/[.!?,'’“”"]/g,'').replace(/\s+/g,' ');
+  const q=RUNTIME[idx];
+  const ok=q.answers.some(a=>norm(a)===norm(raw));
+  answers[idx]={type:'sa', text:raw, correct:ok};
+  goNext();
+}
+
+/* ---- 다음 / 종료 ---- */
+function goNext(){
+  clearTimeout(advanceTimer);
+  if(idx<RUNTIME.length-1){ idx++; renderQuestion(); }
+  else { showResult(); }
+}
+
+/* ================= 결과 ================= */
+function showResult(){
+  $('#prog').style.width='100%';
+  quizEl.classList.add('hide');
+  resEl.classList.remove('hide');
+  const total=RUNTIME.length;
+  const correct=answers.filter(a=>a&&a.correct).length;
+  const pct=Math.round(correct/total*100);
+
+  $('#who').textContent=userName;
+  $('#scoreRaw').textContent=correct+' / '+total;
+  // 점수 카운트업 + 링
+  const ring=$('#ringfg'); const circ=402;
+  ring.style.strokeDashoffset=circ-(circ*pct/100);
+  ring.style.stroke = pct>=80?'#22c55e':(pct>=50?'#818cf8':'#f59e0b');
+  let n=0; const step=Math.max(1,Math.round(pct/30));
+  const t=setInterval(()=>{ n+=step; if(n>=pct){n=pct; clearInterval(t);} $('#scorePct').textContent=n; },20);
+
+  curFilter='all';
+  $('#fAll').classList.add('on'); $('#fWrong').classList.remove('on');
+  renderReview();
+}
+
+function renderReview(){
+  const box=$('#review'); box.innerHTML='';
+  RUNTIME.forEach((q,i)=>{
+    const a=answers[i];
+    const isCorrect=a&&a.correct;
+    if(curFilter==='wrong' && isCorrect) return;
+    const correctText = q.type==='mc' ? q.options[q.answer] : q.answers[0];
+    const yourText = !a ? '(무응답)' : (q.type==='mc' ? (a.pick!=null?q.options[a.pick]:'(무응답)') : (a.text||'(무응답)'));
+    const div=document.createElement('div');
+    div.className='rev '+(isCorrect?'correct':'wrong');
+    let html='<div class="rq">'+(i+1)+'. '+q.q+'</div>';
+    if(!isCorrect){
+      html+='<div class="line"><span class="tag your">내 답</span><span class="your">'+escapeHtml(yourText)+'</span></div>';
+      html+='<div class="line"><span class="tag ans">정답</span><span class="ans">'+escapeHtml(correctText)+'</span></div>';
+      html+='<div class="line"><span class="tag exp">해설</span><span class="exp">'+q.explain+'</span></div>';
+    } else {
+      html+='<div class="line"><span class="tag ans">정답 ✓</span><span class="ans">'+escapeHtml(correctText)+'</span></div>';
+    }
+    div.innerHTML=html;
+    box.appendChild(div);
+  });
+  if(!box.children.length){
+    box.innerHTML='<div class="rev correct" style="text-align:center;">틀린 문제가 없어요! 완벽해요 🎉</div>';
+  }
+}
+
+function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function stripTags(s){return String(s).replace(/<[^>]*>/g,'');}
+
+/* ---- 카톡 복사 텍스트 (오답 4종 포함) ---- */
+function buildCopyText(){
+  const total=RUNTIME.length;
+  const correct=answers.filter(a=>a&&a.correct).length;
+  const pct=Math.round(correct/total*100);
+  let t='[영어 관용표현 변형문제 결과]\n';
+  t+='이름: '+userName+' (풍암중 3학년)\n';
+  t+='점수: '+correct+' / '+total+' ('+pct+'점)\n';
+  const wrongs=[];
+  RUNTIME.forEach((q,i)=>{ const a=answers[i]; if(!(a&&a.correct)) wrongs.push(i); });
+  if(wrongs.length===0){
+    t+='\n🎉 모두 정답! 완벽하게 외웠어요.\n';
+  } else {
+    t+='\n❌ 틀린 문제 ('+wrongs.length+'개)\n';
+    wrongs.forEach((i,k)=>{
+      const q=RUNTIME[i]; const a=answers[i];
+      const correctText = q.type==='mc' ? q.options[q.answer] : q.answers[0];
+      const yourText = !a ? '(무응답)' : (q.type==='mc' ? (a.pick!=null?q.options[a.pick]:'(무응답)') : (a.text||'(무응답)'));
+      t+='\n'+(k+1)+') '+stripTags(q.q)+'\n';
+      t+='   ▷ 내 답: '+yourText+'\n';
+      t+='   ▷ 정답: '+correctText+'\n';
+      t+='   ▷ 해설: '+stripTags(q.explain)+'\n';
+    });
+  }
+  t+='\n수고했습니당 ~~~ ㅎㅎㅎ';
+  return t;
+}
+
+function copyResult(){
+  const text=buildCopyText();
+  const done=()=>showToast();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));
+  } else fallbackCopy(text,done);
+}
+function fallbackCopy(text,cb){
+  const ta=document.createElement('textarea'); ta.value=text;
+  ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta);
+  ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); cb&&cb();
+}
+function showToast(){ const el=$('#toast'); el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),2200); }
+
+/* ================= 이벤트 ================= */
+$('#startBtn').addEventListener('click',startQuiz);
+$('#copyBtn').addEventListener('click',copyResult);
+$('#retryBtn').addEventListener('click',startQuiz);
+$('#fAll').addEventListener('click',()=>{curFilter='all';$('#fAll').classList.add('on');$('#fWrong').classList.remove('on');renderReview();});
+$('#fWrong').addEventListener('click',()=>{curFilter='wrong';$('#fWrong').classList.add('on');$('#fAll').classList.remove('on');renderReview();});
+
+/* 키보드: 시작 Enter / 숫자키 객관식 / 주관식 Enter */
+document.addEventListener('keydown',e=>{
+  if(!startEl.classList.contains('hide')){
+    if(e.key==='Enter'){ e.preventDefault(); startQuiz(); }
+    return;
+  }
+  if(!quizEl.classList.contains('hide')){
+    const q=RUNTIME[idx];
+    if(q.type==='mc'){
+      const num=parseInt(e.key,10);
+      if(num>=1 && num<=q.options.length){ e.preventDefault(); selectMc(num-1); }
+    } else {
+      if(e.key==='Enter'){ e.preventDefault(); submitSa(); }
+    }
+  }
+});
+
+/* 초기 노출 */
+function renderStart(){ startEl.classList.remove('hide'); }
+renderStart();
+</script>
+</body>
+</html>
